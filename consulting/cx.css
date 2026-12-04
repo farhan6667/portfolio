@@ -33,7 +33,9 @@ html,body{background:transparent;}
 body{font-family:var(--font-sans);color:var(--text-light);line-height:1.7;-webkit-font-smoothing:antialiased;overflow:hidden;}
 html:not(.cx-embed) body{overflow:auto;background:var(--fade);}
 html:not(.cx-embed) .cx{padding:70px 0;}
-.cx{max-width:1140px;margin:0 auto;padding:6px 0 4px;}
+/* the frame spans the full page width: the logo wall runs edge to edge, everything else keeps the portfolio's column */
+.cx{margin:0 auto;padding:6px 0 4px;}
+.cx-head,.cx-services{max-width:1140px;margin-left:auto;margin-right:auto;}
 
 /* heading, same language as the portfolio's section headers */
 .cx-head{text-align:center;padding:0 16px;}
@@ -50,9 +52,10 @@ html:not(.cx-embed) .cx{padding:70px 0;}
 .cx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;}
 
 /* client wall: two rows that drift in opposite directions */
-.cx-marquee{display:grid;gap:18px;padding:6px 0;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
-          mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);}
+/* capped below the narrowest set (1840px) so a drifting row never shows a gap */
+.cx-marquee{display:grid;gap:18px;padding:6px 0;max-width:1800px;margin:0 auto;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);}
 .cx-row{overflow:hidden;padding:8px 0;}
 .cx-track{display:flex;width:max-content;}
 .cx-set{display:flex;gap:18px;padding-right:18px;}
